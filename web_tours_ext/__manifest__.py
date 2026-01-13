@@ -22,6 +22,9 @@
         'web.assets_backend': [
             'web_tours_ext/static/src/**/*',
         ],
+        'web.assets_tests': [
+            'web_tours_ext/static/tests/tours/**/*',
+        ],
     },
     'installable': True,
     'license': 'LGPL-3',
