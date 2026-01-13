@@ -11,7 +11,6 @@ patch(TourRecorder.prototype, {
             key: "Like",
             action: "assertLike"
         }, {key: "Greater", action: "assertGreater"}, {key: "Less", action: "assertLess"}];
-        debugger;
         let current_state = this.state;
         this.state.assertChoice = false;
         this.state.assertValue = false;
@@ -33,7 +32,6 @@ patch(TourRecorder.prototype, {
             lastStepInput.run = `drag_and_drop ${lastStepInput.trigger}`;
             lastStepInput.trigger = getShortestSelector(this.originClickEvent);
         } else if (this.state.assertChoice !== false) {
-            debugger
             const lasStepInput = this.state.steps.at(-1);
             lastStepInput.run = `${this.state.assertChoice} ${this.state.assertValue}`;
             this.state.assertChoice = false;
@@ -48,12 +46,10 @@ patch(TourRecorder.prototype, {
 
 
     setAssertChoice(action) {
-        debugger
         this.state.assertChoice = action;
     },
 
     removeAssertChoice() {
-        debugger
         this.state.assertChoice = false;
     }
 });
