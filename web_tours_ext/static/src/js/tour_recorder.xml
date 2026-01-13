@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+
+    <t t-name="web_tours_ext.TourRecorder" t-inherit="web_tour.TourRecorder" t-inherit-mode="extension">
+        <xpath expr="//Dropdown[@t-if='state.steps.length']" position="before">
+            <Dropdown>
+                <button class="o_button_assert_choice btn btn-primary rounded=0">
+                    Assert
+                </button>
+                <t t-set-slot="content">
+                    <div class="o_tour_recorder p-2">
+                        <h4>Choices:</h4>
+                        <table class="table table-striped table-hover">
+                            <tbody>
+                                <t t-foreach="assertChoice" t-as="choice" t-key="choice_index">
+                                    <tr class="o_tour_assert_choice" t-on-click.prevent.stop="() => this.setAssertChoice(choice['action'])" t-att-style="state.assertChoice === choice['action'] ? 'background: aquamarine;' : ''">
+                                        <t t-if="choice['action'] === state.assertChoice">
+                                            <td><t t-esc="choice['key']"/>: <input t-att-value="state.assertValue" t-on-change="(ev) => state.assertValue = ev.target.value" class="o_input" type="text" name="assert-value"/></td>
+                                        </t>
+                                        <t t-else="">
+                                            <td><t t-esc="choice['key']"/></td>
+                                        </t>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+                    </div>
+                </t>
+            </Dropdown>
+        </xpath>
+    </t>
+</templates>
